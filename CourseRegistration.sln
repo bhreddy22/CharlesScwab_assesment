@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CourseRegistration", "src\CourseRegistration\CourseRegistration.csproj", "{6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A01}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CourseRegistration.Cli", "src\CourseRegistration.Cli\CourseRegistration.Cli.csproj", "{6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A02}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CourseRegistration.Tests", "tests\CourseRegistration.Tests\CourseRegistration.Tests.csproj", "{6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A03}"
+EndProject
+Global
+ GlobalSection(SolutionConfigurationPlatforms) = preSolution
+  Debug|Any CPU = Debug|Any CPU
+  Release|Any CPU = Release|Any CPU
+ EndGlobalSection
+ GlobalSection(ProjectConfigurationPlatforms) = postSolution
+  {6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A01}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A01}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A02}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A02}.Debug|Any CPU.Build.0 = Debug|Any CPU
+  {6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A03}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+  {6C7D3F6A-16C0-4C4B-8C3E-0B5C5B6B8A03}.Debug|Any CPU.Build.0 = Debug|Any CPU
+ EndGlobalSection
+EndGlobal
