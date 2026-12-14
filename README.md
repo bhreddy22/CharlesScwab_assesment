@@ -1,4 +1,4 @@
-# Course Registration – Starter Project
+# Course Registration & Course Waitlist - Prototype
 
 A small .NET 8 solution for the Course Waitlist assessment. It intentionally contains a service layer, in-memory repository, domain models, and focused xUnit tests. No frontend or database is included.
 

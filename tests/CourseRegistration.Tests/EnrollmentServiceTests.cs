@@ -236,4 +236,20 @@ public sealed class EnrollmentServiceTests
         Assert.Null(result.PromotedLearnerId);
         Assert.DoesNotContain(repo.GetEnrollments(2), x => x.LearnerId == 3);
     }
+
+    [Fact]
+    public void PromotesInFifoOrderAcrossSeveralDrops()
+    {
+        var repo = new InMemoryRegistrationRepository();
+        repo.Seed(new CourseOffering(1, 100, "Course", 2, new HashSet<int> { 10 }),
+            Enumerable.Range(1, 6).Select(i => new Learner(i, $"L{i}", new HashSet<int> { 10 })).ToArray());
+        var service = new EnrollmentService(repo);
+        foreach (var id in new[] { 1, 2, 3, 4, 5, 6 }) service.Enroll(1, id); // 1,2 enrolled; 3,4,5,6 waitlisted
+
+        Assert.Equal(3, service.Drop(1, 1).PromotedLearnerId);
+        Assert.Equal(4, service.Drop(1, 2).PromotedLearnerId);
+        Assert.Equal(5, service.Drop(1, 3).PromotedLearnerId);
+        Assert.Equal(6, service.Drop(1, 4).PromotedLearnerId);
+        Assert.Null(service.Drop(1, 5).PromotedLearnerId);
+    }
 }

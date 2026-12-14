@@ -16,6 +16,14 @@
 4. Promotion selects the lowest-position waiting entry whose learner currently satisfies prerequisites.
 5. A promoted waitlist entry is no longer waiting and gets an active enrollment.
 
+## Results and validation
+- `Enroll` returns `Enrolled`, `Waitlisted`, `AlreadyEnrolled`, `AlreadyWaitlisted`, `Ineligible`, `OfferingNotFound`, `LearnerNotFound` or `InvalidRequest`.
+- `Drop` returns `Dropped` (with `PromotedLearnerId` and `PromotedEnrollmentId` when a waitlisted learner was promoted), `NotEnrolled`, `OfferingNotFound`, `LearnerNotFound` or `InvalidRequest`.
+- Offering and learner IDs of zero or less return `InvalidRequest`.
+- Duplicate checks run before the eligibility check, so a learner who is already enrolled or waitlisted gets `AlreadyEnrolled` / `AlreadyWaitlisted` even if they later lost eligibility.
+- `InMemoryRegistrationRepository.Seed` throws `ArgumentException` for capacity of zero or less and for null required-course or completed-course sets.
+- All enrollments, including promotions, are created through `EnrollmentService.AddEnrollmentChecked`, which re-checks prerequisites and capacity and throws if either is violated. In promotion the enrollment is created before the waitlist entry is marked `Promoted`.
+
 ## Waitlist policy
 FIFO among eligible learners. Ineligible entries are skipped but retained in their original queue position. This permits later eligibility changes without losing queue history.
 
@@ -58,3 +66,12 @@ Supporting OR would need two changes:
 Example: course 10 requires `1 OR 2`, and course 20 requires `(1 OR 2) AND 3`.
 
 This is out of scope. The assessment says not to build a configurable policy engine, so the flat AND-only list is kept. The rest of the enrollment and waitlist logic would not change, because it only calls `IsEligible` (at enrollment and at promotion). The seeding-time flattening and cycle validation described above would also have to handle expressions.
+
+## Limitations and follow-up risks
+- State is in memory only and the lock covers a single process. Multiple instances need database transactions and locks (see Multi-instance deployment).
+- Prerequisites are AND-only and must be supplied already flattened. Cycle validation at seeding is an assumption and is not enforced in code. OR rules need an expression type.
+- `CompletedCourseIds` is trusted as supplied.
+- There is no way for a learner to leave the waitlist, so `WaitlistStatus.Removed` is unused.
+- An enrollment that fails the `AddEnrollmentChecked` safety net throws instead of returning a result. It is unreachable through the public methods today.
+- The repository is not thread-safe on its own. Reads outside the service lock (as in the CLI and tests) are only safe when no writes are running.
+- The CLI demo does not show the Course 1 / Course 2 prerequisite example.
